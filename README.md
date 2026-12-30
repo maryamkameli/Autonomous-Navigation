@@ -1,5 +1,8 @@
-# Autonomous-Navigation
-Global repo that contains the other Pepper repos as submodules, as well as code for planning the behavior of the robot in a goal driven manner.
+# Pepper navigation
+
+This repository builds on **SPARC**, the Pepper robotics project originally hosted at `ami-lab/sparc`. The [preserved SPARC source](https://github.com/maryamkameli/Pepper-Navigation/tree/29724f55262438ba026fa559e6fc104892dfd715) contains the earlier ROS workspace and documentation. The [SPARC documentation credits](docs/conf.py) name Stefania Ghita, Alexandru Gavril, Miruna Barbu, Andrei Nica, Mihai Trascau and Alexandru Sorici.
+
+For the [navigation paper](https://doi.org/10.1109/CSCI58124.2022.00309), we integrated a 360° LiDAR with Pepper and ran navigation on a Jetson Nano. The instructions below are adapted from SPARC. The MIT notice in this repository covers only my own contributions. See [LICENSE](LICENSE) for the scope of that notice.
 
 # Hardware:
 - Jetson NANO should be plugged in the power bank
