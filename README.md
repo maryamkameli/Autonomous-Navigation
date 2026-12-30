@@ -1,64 +1,22 @@
-# Pepper navigation
+# Improved Navigation for Social Robots Through Process Offloading
 
-This repository builds on **SPARC**, the Pepper robotics project originally hosted at `ami-lab/sparc`. The [preserved SPARC source](https://github.com/maryamkameli/Pepper-Navigation/tree/29724f55262438ba026fa559e6fc104892dfd715) contains the earlier ROS workspace and documentation. The [SPARC documentation credits](docs/conf.py) name Stefania Ghita, Alexandru Gavril, Miruna Barbu, Andrei Nica, Mihai Trascau and Alexandru Sorici.
+[Paper · CSCI 2022](https://doi.org/10.1109/CSCI58124.2022.00309)  
+Maryam Kameli, Thomas Zurales and Arshia Khan · University of Minnesota Duluth
 
-For the [navigation paper](https://doi.org/10.1109/CSCI58124.2022.00309), we integrated a 360° LiDAR with Pepper and ran navigation on a Jetson Nano. The instructions below are adapted from SPARC. The MIT notice in this repository covers only my own contributions. See [LICENSE](LICENSE) for the scope of that notice.
+## Credit to SPARC
 
-# Hardware:
-- Jetson NANO should be plugged in the power bank
-- Make sure the battery is fully charged
-- The Lidar should be connected to the RP
-- The RP should be in the same network as the PC running the Neural Nets
+Our starting point was **SPARC**, the Pepper robotics project at University Politehnica of Bucharest, originally hosted at `ami-lab/sparc`. The [preserved source](https://github.com/maryamkameli/Pepper-Navigation/tree/29724f55262438ba026fa559e6fc104892dfd715) predates this paper. The [documentation](docs/conf.py) credits Stefania Ghita, Alexandru Gavril, Miruna Barbu, Andrei Nica, Mihai Trascau and Alexandru Sorici.
 
-# How to start the RPLidarNode on the RPi
-On the Master PC:
-- roscore
+The ROS workspace includes SPARC's code, launch infrastructure and documentation. In a comparison with the revision linked above, 69 of 108 files had identical contents. A difference between files does not establish original authorship.
 
-On the RPi:
-- SSH pi@<lidar_ip> (192.168.0.180)
-  - If the IP doesn't work, please plug a monitor inside the RPi to find out the IP
-- check the open_lidar.sh script and ensure the IP matches the MASTER_IP (export ROS_MASTER_URI=http://<master_pc_ip>:11311)
-- cd /home/pi/ros_catkin_ws/ && ./open_lidar.sh
+## What I worked on
 
-# How to start the Hector_SLAM module
-Prerequisites:
-- RPLidarNode is running
-- Pepper is turned on and fully functional
+I integrated a 360° LiDAR with Pepper and moved mapping, localization and path planning to an NVIDIA Jetson Nano. We used the laser scans to build a map, then used that map to localize the robot as it moved.
 
-On the Master PC:
-- cd /home/<user>/catkin_ws 
+The deployment changes are concentrated in three parts of [pepper_ros](master_catkin_ws/src/pepper_ros):
 
-- If you want to start mapping from scratch ./run_slam.sh
-- If you want to use the saved map ./run_slam_saved.sh (Make sure that Pepper starts from the initial position)
+- [Maps](master_catkin_ws/src/pepper_ros/maps) include the Multicultural Center occupancy grid and its map metadata.
+- [Launch files](master_catkin_ws/src/pepper_ros/launch) connect the mapping, localization and navigation nodes.
+- [Navigation settings](master_catkin_ws/src/pepper_ros/nav_conf) configure the costmaps and motion planners.
 
-- rviz will start and you should see the map, laser scans and Pepper
-
-# How to run the navigation (move_base) module
-Prerequisites: 
-- Have the Hector_SLAM up and running
-
-On the Master PC:
-- cd /home//catkin_ws
-- Run ./run_navigation.sh 
-
-<i>The configuration files can be found in <catkin_ws>/src/pepper_sparc/nav_conf</i>
-
-Most useful parameters:
-- costmap_common_params:
-  - robot_radius(0.4) = the estimated radius of the robot base
-  - inflation_radius(0.35) = the radius of the occupied cells in the grid
-
-# How to use the speech recognition module
-Prerequisites:
-- Plug in the microphone inside the <b>external</b> audio card
-- Start roscore on the machine running the publisher or make sure you have set the ROS_MASTER_URI before
-
-On the machine you are running the speech recognition:
-- python run_nlp.py
-  - this will run a ros node publishing the detected speech on <b>speech_text</b> topic
-
-# How to run the system
-Prerequisites:
-- Make sure every equipment is plugged in and functional Pepper
-
-- python main.py
+These are adaptations for our setup. The underlying SPARC project, ROS packages, and third-party algorithms belong to their respective authors. I do not claim ownership of that work or grant a repository-wide license. The files document our research configuration and include machine-specific paths.
